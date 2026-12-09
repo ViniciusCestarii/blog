@@ -55,6 +55,9 @@ const postTmpl = `<!doctype html>
   <meta property="og:image" content="` + siteURL + `{{.Cover}}">
   <meta name="twitter:card" content="summary_large_image">
 {{- end}}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@1&display=swap">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/syntax.css">
 </head>
@@ -97,6 +100,9 @@ const pageTmpl = `<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{.Title}} - Vinicius Cestari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@1&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -127,6 +133,9 @@ const indexTmpl = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vinicius Cestari</title>
   <meta name="description" content="Notes on Bitcoin, systems programming, and things I'm studying.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@1&display=swap">
   <link rel="stylesheet" href="style.css">
   <link rel="alternate" type="application/rss+xml" title="Vinicius Cestari" href="/rss.xml">
 </head>

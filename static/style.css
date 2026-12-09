@@ -1,24 +1,27 @@
 :root {
   --font-text: Inter, "Adwaita Sans", Cantarell, system-ui, -apple-system,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-title: "IM Fell English", Georgia, serif;
   --font-mono: "JetBrains Mono", "Fira Code", "DejaVu Sans Mono",
     ui-monospace, monospace;
-  --bg: #f8f7f5;
-  --fg: #1a1a1a;
-  --muted: #595856;
+  --bg: #f4eee2;
+  --fg: #1f1a14;
+  --muted: #5c554b;
   --accent: #b8410f;
-  --rule: #e2e1dd;
-  --code-bg: #edece8;
+  --rule: #ddd3c1;
+  --code-bg: #ebe3d4;
+  --vignette: rgba(110, 75, 35, 0.1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111111;
-    --fg: #d8d6d3;
-    --muted: #afafaf;
+    --bg: #15120e;
+    --fg: #ddd7cd;
+    --muted: #b0a99e;
     --accent: #ff8a4c;
-    --rule: #2a2a2e;
-    --code-bg: #1f1f23;
+    --rule: #2f2a23;
+    --code-bg: #221e19;
+    --vignette: rgba(0, 0, 0, 0.35);
   }
 }
 
@@ -28,6 +31,10 @@
 
 html {
   scrollbar-gutter: stable;
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse at center, transparent 55%, var(--vignette)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .28 0 0 0 0 .12 .14 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-attachment: fixed, scroll;
 }
 
 body {
@@ -37,7 +44,6 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   color: var(--fg);
-  background: var(--bg);
   max-width: 41rem;
   min-height: 100vh;
   margin: 0 auto;
@@ -58,7 +64,10 @@ header.site a {
 }
 
 header.site .title {
-  font-weight: 600;
+  font-family: var(--font-title);
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: 400;
   color: var(--fg);
 }
 
@@ -74,18 +83,20 @@ header.site nav a:hover {
 h1,
 h2,
 h3 {
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  font-family: var(--font-title);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
   margin-top: 2rem;
 }
 
 h1 {
-  font-size: 2rem;
+  font-size: 2.5rem;
   margin-top: 0;
 }
 
 h2 {
-  font-size: 1.5rem;
+  font-size: 1.8rem;
 }
 
 h2,
@@ -114,7 +125,7 @@ a.anchor:focus {
 }
 
 h3 {
-  font-size: 1.2rem;
+  font-size: 1.4rem;
 }
 
 h1 code,
