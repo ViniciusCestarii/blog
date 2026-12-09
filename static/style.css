@@ -39,7 +39,7 @@ html {
 body {
   font-family: var(--font-text);
   font-size: 1.03125rem;
-  line-height: 1.75;
+  line-height: 1.618;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   color: var(--fg);
@@ -65,7 +65,7 @@ header.site a {
 header.site .title {
   font-family: var(--font-title);
   font-style: italic;
-  font-size: 1.5rem;
+  font-size: 1.67rem;
   font-weight: 400;
   color: var(--fg);
 }
@@ -129,12 +129,12 @@ h3 {
 }
 
 h1 {
-  font-size: 2.5rem;
+  font-size: 2.7rem;
   margin-top: 0;
 }
 
 h2 {
-  font-size: 1.8rem;
+  font-size: 1.67rem;
 }
 
 h2,
@@ -163,7 +163,7 @@ a.anchor:focus {
 }
 
 h3 {
-  font-size: 1.4rem;
+  font-size: 1.3125rem;
 }
 
 h1 code,
@@ -254,11 +254,12 @@ pre,
 kbd,
 samp {
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: 0.875em;
 }
 
 code {
   background: var(--code-bg);
+  border: 1px solid var(--rule);
   padding: 0.1em 0.35em;
   border-radius: 3px;
   overflow-wrap: anywhere;
@@ -274,7 +275,9 @@ pre {
 
 pre code {
   background: none;
+  border: 0;
   padding: 0;
+  font-size: 1em;
 }
 
 blockquote {
