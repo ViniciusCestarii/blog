@@ -515,3 +515,70 @@ ul.shelf li:hover .book {
 .book-author {
   color: var(--muted);
 }
+
+.cat {
+  display: block;
+  width: min(100%, 15rem);
+  margin: 3rem auto 0;
+  overflow: visible;
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cat * {
+  transform-box: fill-box;
+}
+
+.cat-body {
+  transform-origin: 50% 100%;
+  animation: cat-breathe 4s ease-in-out infinite;
+}
+
+.cat-tail {
+  transform-origin: 0 100%;
+  animation: cat-tail 7s ease-in-out infinite;
+}
+
+.cat .eyes-open {
+  fill: var(--fg);
+  stroke: none;
+  opacity: 0;
+}
+
+.cat:hover .eyes-closed {
+  opacity: 0;
+}
+
+.cat:hover .eyes-open {
+  opacity: 1;
+}
+
+@keyframes cat-breathe {
+  50% {
+    transform: scaleY(1.03);
+  }
+}
+
+@keyframes cat-tail {
+  0%, 80%, 100% {
+    transform: rotate(0);
+  }
+  85% {
+    transform: rotate(-16deg);
+  }
+  90% {
+    transform: rotate(5deg);
+  }
+  95% {
+    transform: rotate(-8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat * {
+    animation: none !important;
+  }
+}
