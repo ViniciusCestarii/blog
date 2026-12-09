@@ -466,3 +466,52 @@ footer.site {
   font-size: 0.9375rem;
   font-family: var(--font-text);
 }
+
+ul.shelf {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  gap: 1.5rem 1.25rem;
+}
+
+ul.shelf li {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.book {
+  position: relative;
+  display: block;
+  width: 5rem;
+  aspect-ratio: 2 / 3;
+  margin-bottom: 0.5rem;
+  border-radius: 2px 4px 4px 2px;
+  overflow: hidden;
+  box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.book::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0, rgba(255, 255, 255, 0.25) 4%, transparent 9%);
+}
+
+ul.shelf li:hover .book {
+  transform: translateY(-3px) rotate(-2deg);
+}
+
+.book img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.book-author {
+  color: var(--muted);
+}

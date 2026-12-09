@@ -66,6 +66,7 @@ const siteHeader = `  <header class="site">
     <a class="title" href="/">Vinicius Cestari</a>
     <nav>
       <a href="/about">about</a>
+      <a href="/books">books</a>
       <a href="https://github.com/ViniciusCestarii" target="_blank" rel="noopener">github</a>
       <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode">
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5L13.8 5.4L17.2 2.9L16.8 7.2L21.1 6.8L18.6 10.2L22.5 12L18.6 13.8L21.1 17.2L16.8 16.8L17.2 21.1L13.8 18.6L12 22.5L10.2 18.6L6.8 21.1L7.2 16.8L2.9 17.3L5.4 13.8L1.5 12L5.4 10.2L2.9 6.7L7.2 7.2L6.7 2.9L10.2 5.4Z"/><circle cx="12" cy="12" r="4.2"/></svg>
@@ -178,6 +179,7 @@ const sitemapTmpl = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>` + siteURL + `/</loc><priority>1.0</priority></url>
   <url><loc>` + siteURL + `/about</loc><priority>0.5</priority></url>
+  <url><loc>` + siteURL + `/books</loc><priority>0.5</priority></url>
 {{- range .}}
   <url>
     <loc>` + siteURL + `/posts/{{.Slug}}</loc>
