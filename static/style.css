@@ -13,16 +13,15 @@
   --vignette: rgba(110, 75, 35, 0.1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #15120e;
-    --fg: #ddd7cd;
-    --muted: #b0a99e;
-    --accent: #ff8a4c;
-    --rule: #2f2a23;
-    --code-bg: #221e19;
-    --vignette: rgba(0, 0, 0, 0.35);
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #15120e;
+  --fg: #ddd7cd;
+  --muted: #b0a99e;
+  --accent: #ff8a4c;
+  --rule: #2f2a23;
+  --code-bg: #221e19;
+  --vignette: rgba(0, 0, 0, 0.35);
 }
 
 * {
@@ -71,6 +70,11 @@ header.site .title {
   color: var(--fg);
 }
 
+header.site nav {
+  display: flex;
+  align-items: center;
+}
+
 header.site nav a {
   color: var(--muted);
   margin-left: 1rem;
@@ -78,6 +82,40 @@ header.site nav a {
 
 header.site nav a:hover {
   color: var(--accent);
+}
+
+.theme-toggle {
+  display: none;
+  margin-left: 1rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+[data-theme] .theme-toggle {
+  display: inline-block;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+}
+
+.theme-toggle svg {
+  display: block;
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+[data-theme="dark"] .icon-moon,
+[data-theme="light"] .icon-sun {
+  display: none;
 }
 
 h1,

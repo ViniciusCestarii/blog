@@ -59,6 +59,16 @@ const postTmpl = `<!doctype html>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@1&display=swap">
   <link rel="stylesheet" href="/style.css">
+  <script>
+    ":( this breaks the no JavaScript promise, but it is for a good cause";
+    var theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.dataset.theme = theme;
+    function toggleTheme() {
+      theme = theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem("theme", theme);
+    }
+  </script>
   <link rel="stylesheet" href="/syntax.css">
 </head>
 
@@ -69,6 +79,10 @@ const postTmpl = `<!doctype html>
     <nav>
       <a href="/about">about</a>
       <a href="https://github.com/ViniciusCestarii" target="_blank" rel="noopener">github</a>
+      <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5L13.8 5.4L17.2 2.9L16.8 7.2L21.1 6.8L18.6 10.2L22.5 12L18.6 13.8L21.1 17.2L16.8 16.8L17.2 21.1L13.8 18.6L12 22.5L10.2 18.6L6.8 21.1L7.2 16.8L2.9 17.3L5.4 13.8L1.5 12L5.4 10.2L2.9 6.7L7.2 7.2L6.7 2.9L10.2 5.4Z"/><circle cx="12" cy="12" r="4.2"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2.5A9.5 9.5 0 1 0 21.5 16A7.5 7.5 0 0 1 14 2.5Z"/><path d="M19 4.5v4M17 6.5h4"/></svg>
+      </button>
     </nav>
   </header>
 
@@ -104,6 +118,16 @@ const pageTmpl = `<!doctype html>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@1&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script>
+    ":( this breaks the no JavaScript promise, but it is for a good cause: remembering your light or dark choice";
+    var theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.dataset.theme = theme;
+    function toggleTheme() {
+      theme = theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem("theme", theme);
+    }
+  </script>
 </head>
 
 <body>
@@ -113,6 +137,10 @@ const pageTmpl = `<!doctype html>
     <nav>
       <a href="/about">about</a>
       <a href="https://github.com/ViniciusCestarii" target="_blank" rel="noopener">github</a>
+      <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5L13.8 5.4L17.2 2.9L16.8 7.2L21.1 6.8L18.6 10.2L22.5 12L18.6 13.8L21.1 17.2L16.8 16.8L17.2 21.1L13.8 18.6L12 22.5L10.2 18.6L6.8 21.1L7.2 16.8L2.9 17.3L5.4 13.8L1.5 12L5.4 10.2L2.9 6.7L7.2 7.2L6.7 2.9L10.2 5.4Z"/><circle cx="12" cy="12" r="4.2"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2.5A9.5 9.5 0 1 0 21.5 16A7.5 7.5 0 0 1 14 2.5Z"/><path d="M19 4.5v4M17 6.5h4"/></svg>
+      </button>
     </nav>
   </header>
 
@@ -137,6 +165,16 @@ const indexTmpl = `<!doctype html>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@1&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script>
+    ":( this breaks the no JavaScript promise, but it is for a good cause: remembering your light or dark choice";
+    var theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.dataset.theme = theme;
+    function toggleTheme() {
+      theme = theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem("theme", theme);
+    }
+  </script>
   <link rel="alternate" type="application/rss+xml" title="Vinicius Cestari" href="/rss.xml">
 </head>
 
@@ -147,6 +185,10 @@ const indexTmpl = `<!doctype html>
     <nav>
       <a href="/about">about</a>
       <a href="https://github.com/ViniciusCestarii" target="_blank" rel="noopener">github</a>
+      <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5L13.8 5.4L17.2 2.9L16.8 7.2L21.1 6.8L18.6 10.2L22.5 12L18.6 13.8L21.1 17.2L16.8 16.8L17.2 21.1L13.8 18.6L12 22.5L10.2 18.6L6.8 21.1L7.2 16.8L2.9 17.3L5.4 13.8L1.5 12L5.4 10.2L2.9 6.7L7.2 7.2L6.7 2.9L10.2 5.4Z"/><circle cx="12" cy="12" r="4.2"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2.5A9.5 9.5 0 1 0 21.5 16A7.5 7.5 0 0 1 14 2.5Z"/><path d="M19 4.5v4M17 6.5h4"/></svg>
+      </button>
     </nav>
   </header>
 

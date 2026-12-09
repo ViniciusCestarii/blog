@@ -43,7 +43,7 @@
 /* GenericStrong */ .chroma .gs { font-weight: bold }
 /* GenericSubheading */ .chroma .gu { font-weight: bold }
 
-@media (prefers-color-scheme: dark) {
+:root[data-theme="dark"] {
   /* Background */ .bg { color: #f8f8f2; background-color: #272822; }
   /* PreWrapper */ .chroma { color: #f8f8f2; background-color: #272822; }
   /* Error */ .chroma .err { color: #960050; background-color: #1e0010 }
