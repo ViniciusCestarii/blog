@@ -582,3 +582,141 @@ ul.shelf li:hover .book {
     animation: none !important;
   }
 }
+
+.cat-nose {
+  cursor: pointer;
+}
+
+.cat-nose circle {
+  stroke: none;
+  pointer-events: all;
+}
+
+.paper-storm {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+.paper-storm::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 15, 10, 0.8);
+  backdrop-filter: blur(3px);
+  animation: storm-in 0.5s ease-out;
+}
+
+.paper {
+  --w: 15rem;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w);
+  height: calc(var(--w) * 0.528);
+  transform-style: preserve-3d;
+}
+
+.paper.picked {
+  --w: min(34rem, 85vw);
+  left: 50%;
+  top: 45%;
+}
+
+.strip {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: calc(var(--w) / 8 + 1px);
+  height: 100%;
+  background: var(--code-bg) no-repeat;
+  background-size: var(--w) 100%;
+  background-position: calc(var(--w) / -8 * var(--i)) 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  animation: paper-curl 0.8s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.13s);
+}
+
+.paper > .strip {
+  left: 0;
+}
+
+.strip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  animation: paper-shade 0.8s ease-in-out infinite alternate;
+  animation-delay: inherit;
+}
+
+.picked .strip {
+  animation: paper-settle 1.4s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 0.06s);
+}
+
+.picked .strip::before {
+  animation: paper-settle-shade 1.4s ease-out both;
+}
+
+.paper p {
+  position: absolute;
+  top: 100%;
+  width: 100%;
+  margin: 0.5rem 0 0;
+  font-family: var(--font-title);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  text-align: center;
+  color: #f4eee2;
+}
+
+.picked p {
+  font-size: 2rem;
+}
+
+@keyframes storm-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes paper-curl {
+  from {
+    transform: rotateY(-16deg) rotateX(5deg);
+  }
+  to {
+    transform: rotateY(18deg) rotateX(-5deg);
+  }
+}
+
+@keyframes paper-shade {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes paper-settle {
+  from {
+    transform: rotateY(28deg) rotateX(8deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes paper-settle-shade {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 0;
+  }
+}

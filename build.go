@@ -2,11 +2,12 @@ package main
 
 import (
 	"bytes"
+	"encoding/json"
 	"fmt"
 	"html/template"
 	"image"
-	_ "image/jpeg"
-	_ "image/png"
+	"image/jpeg"
+	"image/png"
 	"io"
 	"log"
 	"os"
@@ -22,10 +23,14 @@ import (
 	"github.com/yuin/goldmark/extension"
 	"github.com/yuin/goldmark/parser"
 	"github.com/yuin/goldmark/renderer/html"
+	"golang.org/x/image/draw"
 )
 
 const outDir = "build"
 const siteURL = "https://viniciuscestari.dev"
+
+// coverMaxWidth is twice the content column, enough for sharp covers on retina screens.
+const coverMaxWidth = 1400
 
 type Post struct {
 	Slug     string
@@ -257,11 +262,25 @@ func main() {
 		log.Fatal(err)
 	}
 	pageT := template.Must(template.New("page").Parse(pageTmpl))
+	type card struct {
+		Slug  string `json:"slug"`
+		Title string `json:"title"`
+		Cover string `json:"cover"`
+	}
+	var cards []card
+	for _, p := range posts {
+		cards = append(cards, card{p.Slug, p.Title, p.Cover})
+	}
+	cardsJSON, err := json.Marshal(cards)
+	if err != nil {
+		log.Fatal(err)
+	}
 	for _, f := range pageFiles {
 		page, slug, err := loadPage(f, md)
 		if err != nil {
 			log.Fatalf("%s: %v", f, err)
 		}
+		page.Body = template.HTML(strings.ReplaceAll(string(page.Body), "{{posts}}", template.HTMLEscapeString(string(cardsJSON))))
 		out := filepath.Join(outDir, slug+".html")
 		writeTemplate(out, pageT, page)
 	}
@@ -281,6 +300,15 @@ func main() {
 	// Static assets
 	if err := copyTree("static", outDir); err != nil {
 		log.Fatal(err)
+	}
+
+	// Covers are drawn far smaller than their source size, so shrink the copies.
+	for _, p := range posts {
+		if p.Cover != "" {
+			if err := shrinkImage(filepath.Join(outDir, p.Cover), coverMaxWidth); err != nil {
+				log.Fatalf("%s: %v", p.Cover, err)
+			}
+		}
 	}
 }
 
@@ -528,4 +556,33 @@ func copyTree(src, dst string) error {
 		fmt.Println("wrote", target)
 		return nil
 	})
+}
+
+// shrinkImage rewrites the JPEG or PNG at path to at most maxW pixels wide.
+func shrinkImage(path string, maxW int) error {
+	f, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	src, format, err := image.Decode(f)
+	f.Close()
+	if err != nil {
+		return err
+	}
+	b := src.Bounds()
+	if b.Dx() <= maxW {
+		return nil
+	}
+	dst := image.NewRGBA(image.Rect(0, 0, maxW, b.Dy()*maxW/b.Dx()))
+	draw.CatmullRom.Scale(dst, dst.Bounds(), src, b, draw.Src, nil)
+
+	out, err := os.Create(path)
+	if err != nil {
+		return err
+	}
+	defer out.Close()
+	if format == "png" {
+		return png.Encode(out, dst)
+	}
+	return jpeg.Encode(out, dst, &jpeg.Options{Quality: 85})
 }
